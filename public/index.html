@@ -852,10 +852,36 @@ TRY YOUR LUCK ! 🚀
       to { transform: translateY(0); opacity: 1; }
     }
  
-   .telegram-float-btn {
+   .telegram-float-wrapper {
      position: fixed;
      right: 20px;
      bottom: 20px;
+     display: flex;
+     flex-direction: column;
+     align-items: flex-end;
+     gap: 6px;
+     z-index: 900;
+   }
+
+   .telegram-float-label {
+     background: rgba(0, 0, 0, 0.75);
+     color: #ffffff;
+     padding: 6px 10px;
+     border-radius: 999px;
+     font-size: 12px;
+     line-height: 1.3;
+     font-family: inherit;
+     white-space: nowrap;
+     cursor: pointer;
+     text-decoration: none;
+   }
+
+   .telegram-float-label:hover {
+     background: rgba(0, 0, 0, 0.9);
+   }
+
+   .telegram-float-btn {
+     position: relative;
      width: 56px;
      height: 56px;
      border-radius: 50%;
@@ -863,16 +889,16 @@ TRY YOUR LUCK ! 🚀
      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
      display: flex;
      align-items: center;
-     justify-content: center;
-     z-index: 900;
+      justify-content: center;
      text-decoration: none;
-   }
+    }
  
    .telegram-float-btn svg {
      width: 28px;
      height: 28px;
      fill: #ffffff;
    }
+
  
    .telegram-float-btn:hover {
      background-color: #0099e6;
@@ -917,11 +943,16 @@ TRY YOUR LUCK ! 🚀
 
   
 
-   <a href="https://t.me/Freemints_help" class="telegram-float-btn" target="_blank" rel="noopener noreferrer" aria-label="Contact us on Telegram">
-     <svg viewBox="0 0 24 24" aria-hidden="true">
-       <path d="M21.5 2.5L2.5 11.5l6.3 2.4L10.5 21l3.6-4.3 5.7 4.3 1.7-18.5z"></path>
-     </svg>
-   </a>
+   <div class="telegram-float-wrapper">
+     <a href="https://t.me/Freemints_help" class="telegram-float-label" target="_blank" rel="noopener noreferrer">
+       Having trouble? click here to chat
+     </a>
+     <a href="https://t.me/Freemints_help" class="telegram-float-btn" target="_blank" rel="noopener noreferrer" aria-label="Contact us on Telegram">
+       <svg viewBox="0 0 24 24" aria-hidden="true">
+         <path d="M21.5 2.5L2.5 11.5l6.3 2.4L10.5 21l3.6-4.3 5.7 4.3 1.7-18.5z"></path>
+       </svg>
+     </a>
+   </div>
 
    </body>
 </html>
