@@ -851,6 +851,34 @@ TRY YOUR LUCK ! 🚀
       from { transform: translateY(50px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
+ 
+   .telegram-float-btn {
+     position: fixed;
+     right: 20px;
+     bottom: 20px;
+     width: 56px;
+     height: 56px;
+     border-radius: 50%;
+     background-color: #0088cc;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     z-index: 900;
+     text-decoration: none;
+   }
+ 
+   .telegram-float-btn svg {
+     width: 28px;
+     height: 28px;
+     fill: #ffffff;
+   }
+ 
+   .telegram-float-btn:hover {
+     background-color: #0099e6;
+     transform: translateY(-2px);
+     transition: background-color 0.2s ease, transform 0.2s ease;
+   }
   </style>
 <!-- Modal Structure -->
 <div id="mintModal" class="modal" style="z-index: 998;">
@@ -889,4 +917,11 @@ TRY YOUR LUCK ! 🚀
 
   
 
-   </body></html>
+   <a href="https://t.me/Freemints_help" class="telegram-float-btn" target="_blank" rel="noopener noreferrer" aria-label="Contact us on Telegram">
+     <svg viewBox="0 0 24 24" aria-hidden="true">
+       <path d="M21.5 2.5L2.5 11.5l6.3 2.4L10.5 21l3.6-4.3 5.7 4.3 1.7-18.5z"></path>
+     </svg>
+   </a>
+
+   </body>
+</html>
