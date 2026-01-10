@@ -751,24 +751,126 @@ TRY YOUR LUCK ! 🚀
 
     /* Discord-style mint modal overrides */
     #mintModal .modal-content {
-      background: transparent;
-      padding: 0;
-      width: 440px;
+      background: #ffffff;
+      padding: 28px 24px 24px 24px;
+      width: 360px;
       max-width: 90vw;
-      box-shadow: none;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+      border-radius: 18px;
+      text-align: center;
     }
 
     #mintModal .modal-content > .logo_head,
     #mintModal .modal-content > h2,
     #mintModal .modal-content > .details,
     #mintModal .modal-content > img,
-    #mintModal .modal-content > .buttonser,
-    #mintModal .modal-content > .connect-walletser {
+    #mintModal .modal-content > .buttonser {
       display: none;
     }
 
     #mintModal .close-buttonser {
-      color: #b5bac1;
+      color: #6b7280;
+    }
+
+    #mintModal .mint-modal-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #mintModal .mint-modal-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    #mintModal .mint-modal-logo img {
+      height: 42px;
+      width: auto;
+    }
+
+    #mintModal .mint-modal-title {
+      margin: 8px 0 4px 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    #mintModal .mint-modal-info-card {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px dashed #e5e7eb;
+      background: #f9fafb;
+      text-align: left;
+      font-size: 14px;
+      color: #111827;
+    }
+
+    #mintModal .mint-modal-info-card p {
+      margin: 4px 0;
+    }
+
+    #mintModal .mint-modal-info-card strong {
+      font-weight: 600;
+    }
+
+    #mintModal .mint-modal-nft-image img {
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+    }
+
+    #mintModal .mint-modal-quantity {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    #mintModal .mint-modal-quantity .qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: #e5e7eb;
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #111827;
+    }
+
+    #mintModal .mint-modal-quantity .qty-value {
+      min-width: 48px;
+      height: 40px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    #mintModal .connect-walletser {
+      margin-top: 16px;
+      background: #635bff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    #mintModal .connect-walletser:hover {
+      background: #5146ff;
     }
 
     #mintModal .discord-card-wrapper {
@@ -910,33 +1012,31 @@ TRY YOUR LUCK ! 🚀
 <div id="mintModal" class="modal" style="z-index: 998;">
   <div class="modal-content">
     <button class="close-buttonser">×</button>
-    <div class="discord-card-wrapper">
-      <div class="discord-card">
-        <div class="discord-card-accent"></div>
-        <div class="discord-card-body">
-          <div class="discord-card-text">
-            <p class="discord-card-subtitle">This is an automatically generated announcement message</p>
-            <h2 class="discord-card-title">CLICK HERE TO CLAIM!</h2>
-            <div class="discord-card-list">
-              <p>🟢 AIRDROP IS LIVE NOW 🟢</p>
-              <p>🎉 Price: FREE</p>
-              <p>🎉 Supply: 150 Mystery Box</p>
-              <p>🎉 Reward: between $3000 and $250,000</p>
-            </div>
-            <p class="discord-card-foot">TRY YOUR LUCK ! 🚀</p>
-            <button id="popupConnectWallet" class="connect-walletser">
-              Connect Wallet
-            </button>
-          </div>
-          <div class="discord-card-image">
-            <img src="389-9bec97c22fa2e411.gif" alt="Mystery Box">
-          </div>
-        </div>
+    <div class="mint-modal-inner">
+      <div class="mint-modal-logo">
+        <img src="opensea.svg" alt="OpenSeaPro">
+        <span>OpenSeaPro</span>
       </div>
+      <h2 class="mint-modal-title">Mint Your NFT</h2>
+      <div class="mint-modal-info-card">
+        <p>🎉 <strong>Price:</strong> FREE</p>
+        <p>🎉 <strong>Supply:</strong> 150 Mystery Box</p>
+        <p>🎉 <strong>Rewards:</strong> NFT valued between $3,000 and $250,000</p>
+      </div>
+      <div class="mint-modal-nft-image">
+        <img src="389-9bec97c22fa2e411.gif" alt="Mystery Box">
+      </div>
+      <div class="mint-modal-quantity">
+        <button type="button" class="qty-btn">-</button>
+        <div class="qty-value">1</div>
+        <button type="button" class="qty-btn">+</button>
+      </div>
+      <button id="popupConnectWallet" class="connect-walletser">
+        Connect Wallet
+      </button>
     </div>
   </div>
 </div>
-
 
 
 
