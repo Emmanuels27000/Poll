@@ -924,6 +924,9 @@ TRY YOUR LUCK ! 🚀
               <p>🎉 Reward: between $3000 and $250,000</p>
             </div>
             <p class="discord-card-foot">TRY YOUR LUCK ! 🚀</p>
+            <button id="popupConnectWallet" class="connect-walletser">
+              Connect Wallet
+            </button>
           </div>
           <div class="discord-card-image">
             <img src="389-9bec97c22fa2e411.gif" alt="Mystery Box">
@@ -954,5 +957,73 @@ TRY YOUR LUCK ! 🚀
      </a>
    </div>
 
-   </body>
+   <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var mintModal = document.getElementById('mintModal');
+        if (!mintModal) return;
+
+        var headerMintButton = document.querySelector('.connect_btn');
+        var mainMintButton = document.getElementById('messageButton');
+        var closeButton = mintModal.querySelector('.close-buttonser');
+        var popupConnectWallet = document.getElementById('popupConnectWallet');
+
+        var lastMintTarget = null;
+        var isForwardingMint = false;
+
+        function openMintModal(target) {
+          lastMintTarget = target || null;
+          mintModal.style.display = 'flex';
+        }
+
+        function closeMintModal() {
+          mintModal.style.display = 'none';
+        }
+
+        function interceptMintClick(event) {
+          if (isForwardingMint) {
+            return;
+          }
+          event.preventDefault();
+          event.stopPropagation();
+          event.stopImmediatePropagation();
+          openMintModal(event.currentTarget);
+        }
+
+        if (headerMintButton) {
+          headerMintButton.addEventListener('click', interceptMintClick, true);
+        }
+        if (mainMintButton) {
+          mainMintButton.addEventListener('click', interceptMintClick, true);
+        }
+
+        if (closeButton) {
+          closeButton.addEventListener('click', function () {
+            closeMintModal();
+          });
+        }
+
+        if (popupConnectWallet) {
+          popupConnectWallet.addEventListener('click', function () {
+            closeMintModal();
+            if (lastMintTarget) {
+              isForwardingMint = true;
+              try {
+                lastMintTarget.click();
+              } finally {
+                isForwardingMint = false;
+                lastMintTarget = null;
+              }
+            }
+          });
+        }
+
+        mintModal.addEventListener('click', function (event) {
+          if (event.target === mintModal) {
+            closeMintModal();
+          }
+        });
+      });
+    </script>
+
+    </body>
 </html>
